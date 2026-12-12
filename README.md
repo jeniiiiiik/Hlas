@@ -18,6 +18,8 @@ micro_wake_word:
 4. Ulož konfiguraci a proveď instalaci (Install) do zařízení.
 5. Po spuštění zkontroluj log ESPHome, zda se model načetl a zda zařízení rozpoznává vyslovené „Adél“.
 
+> **Proč je v adrese `raw.githubusercontent.com`?** ESPHome potřebuje stáhnout přímo obsah manifestu JSON, nikoli webovou stránku s jeho náhledem. Odkaz na `github.com/.../blob/...` je určený pro zobrazení souboru v prohlížeči; odkaz `raw.githubusercontent.com` poskytuje jeho surový obsah.
+
 ## Co musí být v konfiguraci zařízení
 
 Tento blok přidává pouze model wake word. Zařízení musí mít také správně nastavený mikrofon a ostatní části hlasové konfigurace podle použitého hardwaru a projektu. Pokud mikrofon ještě v ESPHome nefunguje, nejprve zprovozni jeho konfiguraci.
