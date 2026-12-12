@@ -3,7 +3,7 @@
   "wake_word": "Adél",
   "author": "jeniiiiiik",
   "model": "Adel.tflite",
-  "trained_languages": ["cs"],
+  "trained_languages": ["cs_CZ"],
   "version": 2,
   "micro": {
     "probability_cutoff": 0.85,
