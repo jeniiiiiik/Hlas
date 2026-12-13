@@ -1,0 +1,8 @@
+# Ukázková konfigurace ESPHome pro wake word „Adélo“
+# Vlož příslušnou část do konfigurace svého hlasového zařízení.
+# Předpokládá, že máš správně nakonfigurovaný mikrofon a audio pipeline.
+
+micro_wake_word:
+  models:
+    - model: https://raw.githubusercontent.com/jeniiiiiik/Hlas/main/Ad%C3%A9lo.json
+      id: adelo
