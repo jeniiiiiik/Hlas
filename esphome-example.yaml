@@ -1,4 +1,4 @@
-# Ukázková konfigurace ESPHome pro wake word „Adélo“
+# ESPHome konfigurace pro model Adélo 2.1
 # Vlož příslušnou část do konfigurace svého hlasového zařízení.
 # Předpokládá, že máš správně nakonfigurovaný mikrofon a audio pipeline.
 
