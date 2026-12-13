@@ -2,13 +2,28 @@
 
 V tomto repozitáři jsou vlastní modely pro ESPHome `micro_wake_word`.
 
-## Verze modelu Adélo
+## Modely
 
-Soubor `Adélo.tflite` je v projektu označen jako **Adélo 2.1**. Toto označení je verze vydání modelu v projektu; pole `version: 2` v JSON manifestu je verze formátu microWakeWord manifestu a není to číslo vydání modelu.
+V repozitáři jsou tři modelové balíčky:
+
+- **Adél** – `Adel.json` + `Adel.tflite`
+- **Adélo** – `Adélo.json` + `Adélo.tflite`
+- **Adélo 2.1** – `Adélo 2.1.json` + `Adélo 2.1.tflite`
+
+U modelu **Adélo 2.1** je číslo 2.1 označení vydání modelu v projektu. Pole `version: 2` v JSON manifestu je verze formátu microWakeWord manifestu, nikoli číslo vydání modelu.
 
 ## Instalace do ESPHome
 
-Pro použití wake wordu „Adélo“ můžeš vložit tuto konfiguraci:
+Pro použití modelu **Adélo 2.1** vlož do konfigurace:
+
+```yaml
+micro_wake_word:
+  models:
+    - model: https://raw.githubusercontent.com/jeniiiiiik/Hlas/main/Ad%C3%A9lo%202.1.json
+      id: adelo_21
+```
+
+Pro použití původního modelu **Adélo**:
 
 ```yaml
 micro_wake_word:
@@ -17,20 +32,20 @@ micro_wake_word:
       id: adelo
 ```
 
-Stejný příklad je uložen v souboru [esphome-example.yaml](esphome-example.yaml).
-
-Pro použití obou modelů „Adél“ a „Adélo“:
+Pokud chceš načíst oba modely:
 
 ```yaml
 micro_wake_word:
   models:
-    - model: https://raw.githubusercontent.com/jeniiiiiik/Hlas/main/Adel.json
-      id: adel
     - model: https://raw.githubusercontent.com/jeniiiiiik/Hlas/main/Ad%C3%A9lo.json
       id: adelo
+    - model: https://raw.githubusercontent.com/jeniiiiiik/Hlas/main/Ad%C3%A9lo%202.1.json
+      id: adelo_21
 ```
 
 Odkaz `raw.githubusercontent.com` je důležitý: ESPHome potřebuje stáhnout přímo obsah manifestu JSON, nikoli webovou stránku s jeho náhledem.
+
+Stejný příklad pro aktuální model **Adélo 2.1** je uložen v souboru [esphome-example.yaml](esphome-example.yaml).
 
 ## Soubory modelů
 
@@ -38,18 +53,23 @@ Odkaz `raw.githubusercontent.com` je důležitý: ESPHome potřebuje stáhnout p
 - [Manifest – Adel.json](https://github.com/jeniiiiiik/Hlas/blob/main/Adel.json)
 - [Model – Adel.tflite](https://github.com/jeniiiiiik/Hlas/blob/main/Adel.tflite)
 
-### Adélo 2.1
+### Adélo
 - [Manifest – Adélo.json](https://github.com/jeniiiiiik/Hlas/blob/main/Ad%C3%A9lo.json)
 - [Model – Adélo.tflite](https://github.com/jeniiiiiik/Hlas/blob/main/Ad%C3%A9lo.tflite)
 
-Manifest a odpovídající soubor TFLite musí zůstat v repozitáři pod uvedenými názvy.
+### Adélo 2.1
+- [Manifest – Adélo 2.1.json](https://github.com/jeniiiiiik/Hlas/blob/main/Ad%C3%A9lo%202.1.json)
+- [Model – Adélo 2.1.tflite](https://github.com/jeniiiiiik/Hlas/blob/main/Ad%C3%A9lo%202.1.tflite)
+- [Přímý JSON odkaz pro ESPHome](https://raw.githubusercontent.com/jeniiiiiik/Hlas/main/Ad%C3%A9lo%202.1.json)
+
+Manifest a odpovídající soubor TFLite musí zůstat v repozitáři pod uvedenými názvy. Název souboru uvedený v poli `model` v JSON musí přesně odpovídat názvu TFLite souboru.
 
 ## Poznámky k trénování
 
-Konfigurace notebooku, kterou jsme nastavili, používá frázi `Adélo` a jazyk `cs_CZ`. Cílem je vytvořit pozitivní trénovací vzorky ze tří Piper hlasů (Jirka, Kasandra a vlastní hlas Adél) a z nich natrénovat jeden společný model.
+Konfigurace notebooku pro trénování používá frázi `Adélo` a jazyk `cs_CZ`. Cílem je vytvořit pozitivní trénovací vzorky ze tří Piper hlasů (Jirka, Kasandra a vlastní hlas Adél) a z nich natrénovat jeden společný model.
 
-Samotný výpis z Cell 1 potvrzuje pouze nastavení konfigurace; nepotvrzuje, že Cell 4 skutečně načetl všechny tři hlasy ani že byl model z těchto hlasů nově natrénován. Označení **Adélo 2.1** zde zachovává dosavadní pojmenování modelu a samo o sobě nedokládá nový trénink ze tří hlasů.
+Výpis z Cell 1 potvrzuje pouze nastavení konfigurace; sám o sobě nepotvrzuje, které hlasy byly načteny ani z jakých vzorků byl konkrétní model natrénován.
 
-Parametry manifestu byly převzaty ze stávající konfigurace projektu; nejsou nezávisle ověřené proti vnitřním metadatům modelu.
+Parametry manifestu modelu **Adélo 2.1** jsou nastavené podle aktuální konfigurace projektu; nejsou nezávisle ověřené proti vnitřním metadatům TFLite modelu.
 
 Zařízení musí mít samostatně správně nastavený mikrofon a ostatní části hlasové konfigurace. Výsledek rozpoznávání závisí také na mikrofonu, jeho umístění, hluku a nastavení zařízení.
