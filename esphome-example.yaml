@@ -4,5 +4,5 @@
 
 micro_wake_word:
   models:
-    - model: https://raw.githubusercontent.com/jeniiiiiik/Hlas/main/Ad%C3%A9lo.json
-      id: adelo
+    - model: https://raw.githubusercontent.com/jeniiiiiik/Hlas/main/Ad%C3%A9lo%202.1.json
+      id: adelo_21
